@@ -1,11 +1,13 @@
 # zclxsss Compliance & AI-Readiness MCP Server
 
-[![Glama MCP Server](https://glama.ai/mcp/servers/sinastxs/zclxsss-compliance-mcp/badge.svg)](https://glama.ai/mcp/servers/sinastxs/zclxsss-compliance-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/sinastxs/zclxsss-compliance-mcp/badge)](https://glama.ai/mcp/servers/sinastxs/zclxsss-compliance-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.sinastxs%2Fcompliance--mcp-254edb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.sinastxs%2Fcompliance-mcp)
+[![GHCR OCI Image](https://img.shields.io/badge/ghcr.io-1.0.0-0f172a)](https://github.com/sinastxs/zclxsss-compliance-mcp/pkgs/container/zclxsss-compliance-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >=20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
 
-A **zero-runtime-dependency** Model Context Protocol (MCP) server exposing all **5 live compliance, GEO/MCP security, EU EPREL, and MedTech regulatory Actors** published by [`zclxsss` on Apify Store](https://apify.com/zclxsss) — plus **1 offline zero-token EU VAT/EORI/LEI validator** so you can verify your MCP setup immediately without credentials.
+A **zero-runtime-dependency** Model Context Protocol (MCP) server by **[Deallist Software Ltd.](https://deallist.ca/tools/)** exposing all **5 live compliance, GEO/MCP security, EU EPREL, and MedTech regulatory Actors** published by [`zclxsss` on Apify Store](https://apify.com/zclxsss) — plus **1 offline zero-token EU VAT/EORI/LEI validator** so you can verify your MCP setup immediately without credentials.
 
 - **Instant startup**: Zero third-party runtime packages (`node:readline`, native `fetch`, `AbortController`).
 - **Hardened security**: `APIFY_TOKEN` is sent only via `Authorization: Bearer` header (never query params), automatically redacted from all errors, with 5 MB bounded responses and clamped timeouts (5–300s).
@@ -30,14 +32,18 @@ A **zero-runtime-dependency** Model Context Protocol (MCP) server exposing all *
 
 Get a free Apify API token at **[https://console.apify.com/settings/integrations](https://console.apify.com/settings/integrations)** (optional if you only want to test `preflight_eu_ids_offline`).
 
-### Claude Desktop (`claude_desktop_config.json`)
+### Claude Desktop (`claude_desktop_config.json`) — Recommended (Official OCI Image)
 
 ```json
 {
   "mcpServers": {
     "zclxsss-compliance": {
-      "command": "npx",
-      "args": ["-y", "zclxsss-compliance-mcp"],
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "APIFY_TOKEN",
+        "ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0"
+      ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -52,8 +58,12 @@ Get a free Apify API token at **[https://console.apify.com/settings/integrations
 {
   "mcpServers": {
     "zclxsss-compliance": {
-      "command": "npx",
-      "args": ["-y", "zclxsss-compliance-mcp"],
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "APIFY_TOKEN",
+        "ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0"
+      ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
