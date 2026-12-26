@@ -1,0 +1,75 @@
+{
+  "name": "zclxsss-compliance-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.sinastxs/compliance-mcp",
+  "description": "Zero-dependency MCP server exposing 5 live Apify Store compliance, GEO/MCP security, EU EPREL, and MedTech regulatory Actors by zclxsss, plus a zero-token offline EU VAT/EORI/LEI preflight validator.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "zclxsss-compliance-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "start:dev": "node src/cli.ts",
+    "self-test": "node src/cli.ts --self-test",
+    "test": "node --test tests/mcp.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "apify",
+    "eu-compliance",
+    "kyb",
+    "vies",
+    "vat",
+    "eori",
+    "gleif",
+    "lei",
+    "eprel",
+    "google-merchant",
+    "geo",
+    "llms-txt",
+    "a2a",
+    "medtech",
+    "pharma",
+    "mhra",
+    "eudamed",
+    "health-canada",
+    "openapi"
+  ],
+  "author": "zclxsss",
+  "license": "MIT",
+  "homepage": "https://github.com/sinastxs/zclxsss-compliance-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sinastxs/zclxsss-compliance-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sinastxs/zclxsss-compliance-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

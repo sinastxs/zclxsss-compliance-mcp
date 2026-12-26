@@ -1,0 +1,9 @@
+src/
+tests/
+tsconfig.json
+Dockerfile
+smithery.yaml
+glama.json
+AWESOME_PR_SNIPPET.md
+*.log
+.DS_Store

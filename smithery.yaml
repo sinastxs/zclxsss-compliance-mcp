@@ -1,0 +1,32 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: >-
+          Optional Apify Personal API token (https://console.apify.com/settings/integrations).
+          Required for the 5 live Apify compliance/GEO/MedTech Actor tools; not required for
+          preflight_eu_ids_offline.
+      timeoutSecs:
+        type: integer
+        title: Default Actor Timeout (seconds)
+        description: Synchronous Actor execution timeout in seconds (5 to 300).
+        default: 120
+        minimum: 5
+        maximum: 300
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/cli.js"],
+      env: {
+        ...(config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}),
+        ...(config.timeoutSecs !== undefined ? { APIFY_TIMEOUT_SECS: String(config.timeoutSecs) } : {})
+      }
+    })
+  exampleConfig:
+    timeoutSecs: 120

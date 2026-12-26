@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sinastxs/compliance-mcp",
+  "title": "zclxsss Compliance & AI-Readiness MCP Server",
+  "description": "EU KYB (VIES/EORI/LEI), EPREL, MedTech recalls, GEO & MCP security tools via Apify + offline check.",
+  "version": "1.0.0",
+  "websiteUrl": "https://deallist.ca/tools/",
+  "repository": {
+    "url": "https://github.com/sinastxs/zclxsss-compliance-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify Personal API token (get a free token at https://console.apify.com/settings/integrations). Optional for the local preflight_eu_ids_offline tool; required for the 5 live Apify Actor tools.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "APIFY_TIMEOUT_SECS",
+          "description": "Optional default synchronous Actor run timeout in seconds (clamped to 5–300, default 120).",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "120",
+          "format": "number"
+        }
+      ]
+    }
+  ]
+}
