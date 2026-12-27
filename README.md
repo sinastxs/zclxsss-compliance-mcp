@@ -84,8 +84,12 @@ Get a free Apify API token at **[https://console.apify.com/settings/integrations
 {
   "mcpServers": {
     "zclxsss-compliance": {
-      "command": "npx",
-      "args": ["-y", "zclxsss-compliance-mcp"],
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "APIFY_TOKEN",
+        "ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0"
+      ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -109,8 +113,12 @@ Get a free Apify API token at **[https://console.apify.com/settings/integrations
   "servers": {
     "zclxsss-compliance": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "zclxsss-compliance-mcp"],
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "APIFY_TOKEN",
+        "ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0"
+      ],
       "env": {
         "APIFY_TOKEN": "${input:apify-token}"
       }
@@ -125,8 +133,12 @@ Get a free Apify API token at **[https://console.apify.com/settings/integrations
 {
   "mcpServers": {
     "zclxsss-compliance": {
-      "command": "npx",
-      "args": ["-y", "zclxsss-compliance-mcp"],
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "APIFY_TOKEN",
+        "ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0"
+      ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -135,14 +147,23 @@ Get a free Apify API token at **[https://console.apify.com/settings/integrations
 }
 ```
 
+### Without Docker (Run Directly from Source — Node.js >= 20)
+
+```bash
+git clone https://github.com/sinastxs/zclxsss-compliance-mcp.git
+cd zclxsss-compliance-mcp
+npm ci && npm run build
+node dist/index.js --self-test
+```
+
 ---
 
 ## Try Immediately Without a Token
 
-Run the built-in self-test:
+Run the built-in self-test using the official multi-arch GHCR OCI image (`linux/amd64` + `linux/arm64`):
 
 ```bash
-npx -y zclxsss-compliance-mcp --self-test
+docker run --rm ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0 --self-test
 ```
 
 Or ask your AI assistant:

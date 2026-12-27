@@ -27,7 +27,7 @@ Adds `zclxsss-compliance-mcp` — a zero-runtime-dependency TypeScript MCP serve
 
 ## Checklist
 - [x] Open-source MIT license
-- [x] Zero runtime dependencies (`npx -y zclxsss-compliance-mcp`)
+- [x] Zero runtime dependencies (`docker run -i --rm ghcr.io/sinastxs/zclxsss-compliance-mcp:1.0.0`)
 - [x] Includes `server.json`, `glama.json`, `smithery.yaml`, and `Dockerfile`
 - [x] Passes offline `node --test` and `--self-test` verification
 ```
