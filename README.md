@@ -13,6 +13,12 @@ A **zero-runtime-dependency** Model Context Protocol (MCP) server by **[Deallist
 - **Hardened security**: `APIFY_TOKEN` is sent only via `Authorization: Bearer` header (never query params), automatically redacted from all errors, with 5 MB bounded responses and clamped timeouts (5–300s).
 - **MCP 2025-03-26 & 2024-11-05**: Full support for `tools/list`, `tools/call` (with MCP Tool Annotations), `resources/list`, `resources/read`, `prompts/list`, `prompts/get`, and `ping`.
 
+## Try & Inspect on Glama
+
+View the live **[zclxsss-compliance-mcp Glama MCP server listing](https://glama.ai/mcp/servers/sinastxs/zclxsss-compliance-mcp)** before installing to:
+- Browse all 6 MCP tools, schemas, and automated quality/security checks
+- Test the server directly in your browser using **[Glama MCP Inspector](https://glama.ai/mcp/inspector)**
+
 ---
 
 ## Available MCP Tools
